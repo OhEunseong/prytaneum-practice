@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kevin Esterling</title>
+    <meta name="description" content="Kevin Esterling — PI of the TeCD-Lab, UC Riverside." />
+    <meta property="og:title" content="Kevin Esterling" />
+    <meta property="og:description" content="PI of the TeCD-Lab, UC Riverside." />
+    <meta property="og:type" content="website" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('profile-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --bg-canvas: #F9F8F6;
+        --bg-surface: #FFFFFF;
+        --bg-tag: #F4F4F5;
+        --text-primary: #18181B;
+        --text-secondary: #52525B;
+        --text-muted: #71717A;
+        --border-hairline: #E4E4E7;
+        --accent: #1E3A8A;
+        --accent-soft: #EFF6FF;
+        --shadow-card: 0 1px 3px rgba(24, 24, 27, 0.04), 0 12px 32px rgba(24, 24, 27, 0.04);
+        --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+        --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      html[data-theme="dark"] {
+        --bg-canvas: #111317;
+        --bg-surface: #181B21;
+        --bg-tag: #20242C;
+        --text-primary: #F4F4F5;
+        --text-secondary: #D4D4D8;
+        --text-muted: #A1A1AA;
+        --border-hairline: #27272A;
+        --accent: #93C5FD;
+        --accent-soft: rgba(147, 197, 253, 0.12);
+        --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.28), 0 16px 36px rgba(0, 0, 0, 0.3);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .page-shell {
+        width: 100%;
+        max-width: 680px;
+      }
+
+      .toolbar {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 14px;
+      }
+
+      .theme-toggle {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 1px solid var(--border-hairline);
+        border-radius: 8px;
+        background-color: var(--bg-surface);
+        color: var(--text-secondary);
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .theme-toggle:hover {
+        color: var(--text-primary);
+        border-color: var(--text-muted);
+      }
+
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .theme-toggle svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .profile-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 14px;
+        box-shadow: var(--shadow-card);
+        padding: 28px 22px;
+        transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .profile-header {
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .profile-name {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 5vw, 2.75rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        text-wrap: balance;
+      }
+
+      .profile-role {
+        margin: 10px 0 0;
+        font-size: 1.0625rem;
+        font-weight: 500;
+        line-height: 1.45;
+        color: var(--accent);
+      }
+
+      .section {
+        padding-top: 24px;
+      }
+
+      .section-heading {
+        margin: 0 0 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--text-muted);
+      }
+
+      .bio-text {
+        margin: 0;
+        max-width: 65ch;
+        font-size: 1.03125rem;
+        line-height: 1.7;
+        color: var(--text-secondary);
+      }
+
+      .interests-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .interest-tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 6px 14px;
+        border: 1px solid var(--border-hairline);
+        border-radius: 6px;
+        background-color: var(--bg-tag);
+        color: var(--text-primary);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+
+      .fun-fact-section {
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .fun-fact-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .fun-fact-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .fun-fact-button {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 16px;
+        border: 1px solid var(--border-hairline);
+        border-radius: 8px;
+        background-color: var(--accent-soft);
+        color: var(--accent);
+        font-family: var(--font-sans);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .fun-fact-button:hover {
+        border-color: var(--accent);
+      }
+
+      .fun-fact-button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .fun-fact-value {
+        margin: 14px 0 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      .fun-fact-value[hidden] {
+        display: none;
+      }
+
+      .tennis-icon {
+        width: 18px;
+        height: 18px;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      @media (min-width: 640px) {
+        body {
+          padding: 48px 24px;
+        }
+
+        .profile-card {
+          padding: 44px 48px;
+        }
+
+        .profile-header {
+          padding-bottom: 28px;
+        }
+
+        .section {
+          padding-top: 28px;
+        }
+
+        .fun-fact-section {
+          margin-top: 32px;
+          padding-top: 24px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body,
+        .profile-card,
+        .theme-toggle,
+        .fun-fact-button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="toolbar">
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Switch color theme"
+        >
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+          </svg>
+          <span id="theme-label">Dark mode</span>
+        </button>
+      </div>
+
+      <main class="profile-card">
+        <header class="profile-header">
+          <h1 class="profile-name">Kevin Esterling</h1>
+          <p class="profile-role">PI of the TeCD-Lab, UC Riverside</p>
+        </header>
+
+        <section class="section" aria-labelledby="about-heading">
+          <h2 id="about-heading" class="section-heading">About</h2>
+          <p class="bio-text">
+            Kevin Esterling is Professor of Public Policy and Political Science, chair of Political Science, and the Director of the Laboratory for Technology, Communication and Democracy (TeCD-Lab) at the University of California, Riverside. His research focuses on technology for communication in democratic politics, and in particular the use of artificial intelligence and large language models for understanding and improving the quality of democratic communication in online spaces.
+          </p>
+        </section>
+
+        <section class="section" aria-labelledby="interests-heading">
+          <h2 id="interests-heading" class="section-heading">Interests</h2>
+          <ul class="interests-list">
+            <li class="interest-tag">Deliberative Democracy</li>
+            <li class="interest-tag">Civic Engagement</li>
+            <li class="interest-tag">Agentic Workflows</li>
+          </ul>
+        </section>
+
+        <section class="fun-fact-section" aria-labelledby="fun-fact-heading">
+          <div class="fun-fact-row">
+            <span id="fun-fact-heading" class="fun-fact-label">Fun fact</span>
+            <button
+              id="fun-fact-toggle"
+              class="fun-fact-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="fun-fact-panel"
+            >
+              Show fun fact
+            </button>
+          </div>
+          <p id="fun-fact-panel" class="fun-fact-value" hidden>
+            <svg class="tennis-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M5.6 5.6c2.6 2.6 2.6 10.2 0 12.8"></path>
+              <path d="M18.4 5.6c-2.6 2.6-2.6 10.2 0 12.8"></path>
+            </svg>
+            <span>I enjoy playing tennis</span>
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.getElementById('theme-toggle');
+        var label = document.getElementById('theme-label');
+        var iconSun = document.getElementById('icon-sun');
+        var iconMoon = document.getElementById('icon-moon');
+
+        function syncButton(theme) {
+          var isDark = theme === 'dark';
+          toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          label.textContent = isDark ? 'Light mode' : 'Dark mode';
+          iconSun.style.display = isDark ? 'block' : 'none';
+          iconMoon.style.display = isDark ? 'none' : 'block';
+        }
+
+        syncButton(root.getAttribute('data-theme') || 'light');
+
+        toggle.addEventListener('click', function () {
+          var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          syncButton(next);
+          try {
+            localStorage.setItem('profile-theme', next);
+          } catch (e) {
+            // Ignore storage restrictions
+          }
+        });
+
+        var funFactButton = document.getElementById('fun-fact-toggle');
+        var funFactPanel = document.getElementById('fun-fact-panel');
+
+        funFactButton.addEventListener('click', function () {
+          var isCurrentlyHidden = funFactPanel.hasAttribute('hidden');
+          if (isCurrentlyHidden) {
+            funFactPanel.removeAttribute('hidden');
+            funFactButton.setAttribute('aria-expanded', 'true');
+            funFactButton.textContent = 'Hide fun fact';
+          } else {
+            funFactPanel.setAttribute('hidden', '');
+            funFactButton.setAttribute('aria-expanded', 'false');
+            funFactButton.textContent = 'Show fun fact';
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
