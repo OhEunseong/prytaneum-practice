@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node scripts/check-members.mjs"
+    "test": "node scripts/check-members.mjs",
+    "db:start": "npx supabase start",
+    "db:reset": "npx supabase db reset",
+    "db:stop": "npx supabase stop",
+    "quiz:preview": "node scripts/preview.mjs"
   },
   "devDependencies": {
     "vite": "6.3.5"
