@@ -1,0 +1,3 @@
+# Built site and local preview output: generated, never committed
+_site/
+node_modules/

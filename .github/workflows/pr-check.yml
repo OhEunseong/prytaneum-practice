@@ -18,21 +18,41 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Practice check (only your own page)
+      - name: Practice check (only your own file)
         env:
           BASE_REF: ${{ github.base_ref }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: node scripts/check-pr.mjs "origin/$BASE_REF" "$PR_AUTHOR"
-      - name: Post a preview link
+          HEAD_REF: ${{ github.head_ref }}
+        run: node scripts/check-pr.mjs "origin/$BASE_REF" "$PR_AUTHOR" "$HEAD_REF"
+      - name: Build the quiz preview
+        id: preview
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          node scripts/quiz-preview.mjs "origin/$BASE_REF" > preview.md
+          echo "size=$(wc -c < preview.md)" >> "$GITHUB_OUTPUT"
+      - name: Post a preview comment
         if: github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/github-script@v7
         with:
           script: |
+            const fs = require('fs');
             const author = context.payload.pull_request.user.login.toLowerCase();
             const branch = context.payload.pull_request.head.ref;
-            const url = `https://raw.githack.com/${context.repo.owner}/${context.repo.repo}/${encodeURIComponent(branch)}/members/${author}/index.html`;
-            const body = `**Preview of this branch:** ${url}\n\n(Refresh after a minute if it shows an older version.)`;
+            const quiz = fs.readFileSync('preview.md', 'utf8').trim();
+            let marker, body;
+            if (quiz) {
+              marker = '**Preview of your quiz question**';
+              body = quiz;
+            } else {
+              marker = '**Preview of this branch:**';
+              const url = `https://raw.githack.com/${context.repo.owner}/${context.repo.repo}/${encodeURIComponent(branch)}/members/${author}/index.html`;
+              body = `${marker} ${url}\n\n(Refresh after a minute if it shows an older version.)`;
+            }
             const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number });
-            if (!comments.some((c) => c.body.startsWith('**Preview of this branch:**'))) {
+            const mine = comments.find((c) => c.user.type === 'Bot' && c.body.startsWith(marker));
+            if (mine) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body });
+            } else {
               await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
             }

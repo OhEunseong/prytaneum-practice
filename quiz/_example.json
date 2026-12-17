@@ -1,0 +1,13 @@
+{
+  "author": "example",
+  "question": "In our workflow, who merges a pull request into main?",
+  "choices": [
+    "Antigravity, once the checks pass",
+    "The pair who wrote the change",
+    "The Reviewer, after the pair explains the change",
+    "Gemini, after its review"
+  ],
+  "answer": 2,
+  "explanation": "Agents and pairs never merge. The Reviewer holds the strategic gates and merges only after the checks pass and the pair has explained the change in its own words.",
+  "learned": "The answer field counts from 0, so 2 means the third choice."
+}
