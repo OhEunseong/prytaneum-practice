@@ -1,0 +1,13 @@
+{
+  "author": "oheunseong",
+  "question": "Before anyone else comments, what do you give Gemini to review your pull request?",
+  "choices": [
+    "A link to the GitHub repository",
+    "The pull request's .diff text, pasted into a new chat",
+    "Your GitHub password so it can log in",
+    "Nothing; Gemini reviews pull requests automatically"
+  ],
+  "answer": 1,
+  "explanation": "Gemini has no GitHub connection, so we paste the .diff into a fresh chat. Doing it before reading other comments keeps its review blind and independent.",
+  "learned": "To be filled in after the tutor step."
+}
