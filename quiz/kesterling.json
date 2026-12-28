@@ -1,0 +1,13 @@
+{
+  "author": "kesterling",
+  "question": "Which of these should be added to the GitHub repo?",
+  "choices": [
+    "Research data",
+    "Passwords",
+    "API Keys",
+    "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The GitHub repo is public and should not contain sensitive or private information.",
+  "learned": "To be filled in after the tutor step."
+}
